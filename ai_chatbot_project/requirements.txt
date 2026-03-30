@@ -1,0 +1,26 @@
+# =============================================================
+# requirements.txt
+#
+# This file lists all the Python packages our project needs.
+# Install them all at once with:
+#
+#   pip install -r requirements.txt
+#
+# What each package does:
+# =============================================================
+ 
+# FastAPI — the web framework for building REST APIs
+fastapi>=0.110.0
+ 
+# Uvicorn — the ASGI web server that runs FastAPI
+uvicorn[standard]>=0.27.0
+ 
+# Requests — makes HTTP calls to the Claude API
+requests>=2.31.0
+ 
+# Pydantic — data validation (used by FastAPI for request/response models)
+pydantic>=2.0.0
+ 
+# Python-multipart — needed by FastAPI for handling form data
+python-multipart>=0.0.9
+ 
