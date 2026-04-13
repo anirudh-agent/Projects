@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangalore House Price Predictor</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <div class="container">
+        <h1>House Price Predictor</h1>
+        <p class="subtitle">Enter the details below to predict the price of a house in Bangalore.</p>
+
+        <form id="predictionForm" onsubmit="event.preventDefault(); predictPrice();">
+            <label for="uiSqft">Area (Square Feet):</label>
+            <input type="number" id="uiSqft" placeholder="e.g. 1000" required min="100">
+
+            <label>Number of Bedrooms (BHK):</label>
+            <div class="radio-group" id="uiBHK">
+                <input type="radio" id="bhk-1" name="bhk" value="1"><label for="bhk-1">1</label>
+                <input type="radio" id="bhk-2" name="bhk" value="2" checked><label for="bhk-2">2</label>
+                <input type="radio" id="bhk-3" name="bhk" value="3"><label for="bhk-3">3</label>
+                <input type="radio" id="bhk-4" name="bhk" value="4"><label for="bhk-4">4</label>
+                <input type="radio" id="bhk-5" name="bhk" value="5"><label for="bhk-5">5+</label>
+            </div>
+
+            <label>Number of Bathrooms:</label>
+            <div class="radio-group" id="uiBathrooms">
+                <input type="radio" id="bath-1" name="bath" value="1"><label for="bath-1">1</label>
+                <input type="radio" id="bath-2" name="bath" value="2" checked><label for="bath-2">2</label>
+                <input type="radio" id="bath-3" name="bath" value="3"><label for="bath-3">3</label>
+                <input type="radio" id="bath-4" name="bath" value="4"><label for="bath-4">4</label>
+                <input type="radio" id="bath-5" name="bath" value="5"><label for="bath-5">5+</label>
+            </div>
+
+            <label for="uiLocations">Location:</label>
+            <select id="uiLocations" required>
+                <option value="" disabled selected>Loading locations...</option>
+            </select>
+
+            <button type="submit" id="predictBtn">Predict Price</button>
+        </form>
+
+        <div class="result" id="resultContainer" style="display: none;">
+            <h2>Estimated Price:</h2>
+            <p id="resultValue">₹0 Lakhs</p>
+            <p id="errorValue" class="error-msg"></p>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
